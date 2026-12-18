@@ -101,7 +101,7 @@ export default function OdvozPage() {
               </h1>
             </div>
             <p className="text-muted-foreground">
-              Izberite svoj okoliš in preglejte datume odvozov za leto 2026
+              Izberite svoj okoliš in preglejte datume odvozov
             </p>
           </div>
 

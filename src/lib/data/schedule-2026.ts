@@ -1,15 +1,6 @@
 // Koledar odvozov odpadkov 2026 - Komunalno podjetje Logatec d.o.o.
 // Ekstrahirano iz: koledar2026.pdf (uradni vir)
 
-export type WasteType = 'E' | 'M' | 'B';
-
-export interface CollectionDay {
-  date: string; // ISO format YYYY-MM-DD
-  types: WasteType[];
-  okolisEM?: number; // 1-12 za E/M
-  okolisB?: number;  // 1-2 za B
-}
-
 // Celoten koledar 2026 po okoliših - URADNI PODATKI IZ PDF
 export const schedule2026: Record<string, string[]> = {
   // ============ E/M OKOLIŠI ============
@@ -267,8 +258,7 @@ export const schedule2026: Record<string, string[]> = {
     "2026-09-18",
     "2026-10-09", "2026-10-30",
     "2026-11-20",
-    "2026-12-11",
-    "2027-01-04"
+    "2026-12-11"
   ],
   "M9": [
     "2026-01-09", "2026-01-30",
@@ -282,8 +272,7 @@ export const schedule2026: Record<string, string[]> = {
     "2026-09-18",
     "2026-10-09", "2026-10-30",
     "2026-11-20",
-    "2026-12-11",
-    "2027-01-04"
+    "2026-12-11"
   ],
 
   // Okoliš 10 - E10 (skupaj z E6), M10 (skupaj z M1)
@@ -359,8 +348,7 @@ export const schedule2026: Record<string, string[]> = {
     "2026-09-18",
     "2026-10-09", "2026-10-30",
     "2026-11-20",
-    "2026-12-11",
-    "2027-01-04"
+    "2026-12-11"
   ],
   "M12": [
     "2026-01-06", "2026-01-23",
@@ -429,84 +417,3 @@ export const holidays2026: Record<string, string> = {
   "2026-12-25": "Božič",
   "2026-12-26": "Dan samostojnosti in enotnosti"
 };
-
-// Helper funkcije
-export function getCollectionDates(okolisEM: number, okolisB: number): CollectionDay[] {
-  const result: CollectionDay[] = [];
-  const seen = new Set<string>();
-
-  // Dodaj E in M datume
-  const eKey = `E${okolisEM}`;
-  const mKey = `M${okolisEM}`;
-  const bKey = `B${okolisB}`;
-
-  // E datumi
-  (schedule2026[eKey] || []).forEach(date => {
-    if (!seen.has(date)) {
-      seen.add(date);
-      result.push({ date, types: ['E'], okolisEM });
-    } else {
-      const existing = result.find(d => d.date === date);
-      if (existing && !existing.types.includes('E')) {
-        existing.types.push('E');
-      }
-    }
-  });
-
-  // M datumi
-  (schedule2026[mKey] || []).forEach(date => {
-    if (!seen.has(date)) {
-      seen.add(date);
-      result.push({ date, types: ['M'], okolisEM });
-    } else {
-      const existing = result.find(d => d.date === date);
-      if (existing && !existing.types.includes('M')) {
-        existing.types.push('M');
-      }
-    }
-  });
-
-  // B datumi
-  (schedule2026[bKey] || []).forEach(date => {
-    if (!seen.has(date)) {
-      seen.add(date);
-      result.push({ date, types: ['B'], okolisB });
-    } else {
-      const existing = result.find(d => d.date === date);
-      if (existing && !existing.types.includes('B')) {
-        existing.types.push('B');
-        existing.okolisB = okolisB;
-      }
-    }
-  });
-
-  // Sortiraj po datumu
-  return result.sort((a, b) => a.date.localeCompare(b.date));
-}
-
-export function getNextCollection(okolisEM: number, okolisB: number, fromDate: Date = new Date()): CollectionDay | null {
-  const allDates = getCollectionDates(okolisEM, okolisB);
-  const today = fromDate.toISOString().split('T')[0];
-
-  return allDates.find(d => d.date >= today) || null;
-}
-
-export function getUpcomingCollections(okolisEM: number, okolisB: number, days: number = 30): CollectionDay[] {
-  const allDates = getCollectionDates(okolisEM, okolisB);
-  const today = new Date();
-  const endDate = new Date(today.getTime() + days * 24 * 60 * 60 * 1000);
-
-  const todayStr = today.toISOString().split('T')[0];
-  const endStr = endDate.toISOString().split('T')[0];
-
-  return allDates.filter(d => d.date >= todayStr && d.date <= endStr);
-}
-
-export function isCollectionTomorrow(okolisEM: number, okolisB: number): CollectionDay | null {
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const tomorrowStr = tomorrow.toISOString().split('T')[0];
-
-  const allDates = getCollectionDates(okolisEM, okolisB);
-  return allDates.find(d => d.date === tomorrowStr) || null;
-}

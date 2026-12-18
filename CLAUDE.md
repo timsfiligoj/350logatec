@@ -21,7 +21,8 @@ git@github.com:timsfiligoj/350logatec.git
 - Tabele: user_settings, notification_log
 
 ## Ključne datoteke
-- `src/lib/data/schedule-2026.ts` - koledar odvozov
+- `src/lib/data/schedule.ts` - koledar odvozov (helperji, združi vsa leta)
+- `src/lib/data/schedule-<leto>.ts` - podatki za posamezno leto
 - `src/lib/data/okolisi.ts` - definicije okolišev
 - `src/app/api/cron/notify/route.ts` - email obvestila (cron vsak dan 17:00 UTC)
 
@@ -57,6 +58,7 @@ Barve odpadkov:
 
 Vsi podatki o okoliših in datumih odvozov so iz uradnega dokumenta:
 - `/koledar2026.pdf` - Komunalno podjetje Logatec d.o.o.
+- 2027: javni Google koledarji (ICS) na kp-logatec.si/odpadki/koledar-odvoza-odpadkov/, PDF še ni bil objavljen
 
 ## UI Patterns
 

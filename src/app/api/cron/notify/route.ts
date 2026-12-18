@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { sendCollectionReminder } from '@/lib/email/resend'
 import { sendPushNotification } from '@/lib/push/web-push'
-import { isCollectionTomorrow, WasteType } from '@/lib/data/schedule-2026'
+import { isCollectionTomorrow, WasteType } from '@/lib/data/schedule'
 
 export const dynamic = 'force-dynamic'
 

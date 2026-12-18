@@ -79,7 +79,9 @@ src/
 └── lib/
     ├── data/
     │   ├── okolisi.ts        # Definicije okolišev in ulic
-    │   └── schedule-2026.ts  # Koledar odvozov za 2026
+    │   ├── schedule.ts       # Helperji, združi vsa leta
+    │   ├── schedule-2026.ts  # Koledar odvozov za 2026
+    │   └── schedule-2027.ts  # Koledar odvozov za 2027
     ├── supabase/
     │   ├── client.ts         # Supabase client
     │   ├── server.ts         # Supabase server client

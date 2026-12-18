@@ -22,7 +22,12 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { WasteTypeBadge, WasteTypeDot, wasteTypeConfig } from "./WasteTypeBadge";
 import type { WasteType } from "./WasteTypeBadge";
-import { getCollectionDates, CollectionDay } from "@/lib/data/schedule-2026";
+import {
+  getCollectionDates,
+  CollectionDay,
+  SCHEDULE_FIRST_YEAR,
+  SCHEDULE_LAST_YEAR,
+} from "@/lib/data/schedule";
 
 interface WasteCalendarProps {
   emOkolis: number;
@@ -32,17 +37,19 @@ interface WasteCalendarProps {
 
 const WEEKDAYS = ["Pon", "Tor", "Sre", "Čet", "Pet", "Sob", "Ned"];
 
-// Get initial month - current month if in 2026, otherwise January 2026
-function getInitialMonth(): Date {
-  const now = new Date();
-  const year = now.getFullYear();
+// Koledar se lahko premika samo med meseci, za katere imamo podatke.
+const FIRST_MONTH = new Date(SCHEDULE_FIRST_YEAR, 0, 1);
+const LAST_MONTH = new Date(SCHEDULE_LAST_YEAR, 11, 1);
 
-  if (year === 2026) {
-    return startOfMonth(now);
-  } else if (year > 2026) {
-    return new Date(2026, 11, 1); // December 2026
-  }
-  return new Date(2026, 0, 1); // January 2026
+function clampMonth(month: Date): Date {
+  if (month < FIRST_MONTH) return FIRST_MONTH;
+  if (month > LAST_MONTH) return LAST_MONTH;
+  return month;
+}
+
+// Začetni mesec: trenutni mesec, omejen na obdobje s podatki
+function getInitialMonth(): Date {
+  return clampMonth(startOfMonth(new Date()));
 }
 
 export function WasteCalendar({ emOkolis, bioOkolis, hideBio = false }: WasteCalendarProps) {
@@ -79,21 +86,15 @@ export function WasteCalendar({ emOkolis, bioOkolis, hideBio = false }: WasteCal
     return eachDayOfInterval({ start: calendarStart, end: calendarEnd });
   }, [currentMonth]);
 
+  const canGoBack = currentMonth > FIRST_MONTH;
+  const canGoForward = currentMonth < LAST_MONTH;
+
   const goToPreviousMonth = () => {
-    const prevMonth = subMonths(currentMonth, 1);
-    // Don't go before January 2026
-    if (prevMonth.getFullYear() >= 2026 ||
-        (prevMonth.getFullYear() === 2025 && prevMonth.getMonth() === 11)) {
-      setCurrentMonth(prevMonth);
-    }
+    setCurrentMonth(clampMonth(subMonths(currentMonth, 1)));
   };
 
   const goToNextMonth = () => {
-    const nextMonth = addMonths(currentMonth, 1);
-    // Don't go after December 2026
-    if (nextMonth.getFullYear() <= 2026) {
-      setCurrentMonth(nextMonth);
-    }
+    setCurrentMonth(clampMonth(addMonths(currentMonth, 1)));
   };
 
   const handleDayClick = (day: Date) => {
@@ -108,13 +109,15 @@ export function WasteCalendar({ emOkolis, bioOkolis, hideBio = false }: WasteCal
     <Card>
       <CardHeader className="pb-2">
         <div className="flex items-center justify-between">
-          <CardTitle className="text-lg font-display">Koledar 2026</CardTitle>
+          <CardTitle className="text-lg font-display">Koledar {currentMonth.getFullYear()}</CardTitle>
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
               size="icon"
               className="h-8 w-8"
               onClick={goToPreviousMonth}
+              disabled={!canGoBack}
+              aria-label="Prejšnji mesec"
             >
               <ChevronLeft className="h-4 w-4" />
             </Button>
@@ -126,6 +129,8 @@ export function WasteCalendar({ emOkolis, bioOkolis, hideBio = false }: WasteCal
               size="icon"
               className="h-8 w-8"
               onClick={goToNextMonth}
+              disabled={!canGoForward}
+              aria-label="Naslednji mesec"
             >
               <ChevronRight className="h-4 w-4" />
             </Button>

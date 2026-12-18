@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     "biološki odpadki logatec",
     "komunala logatec",
     "smeti logatec 2026",
+    "smeti logatec 2027",
     "mešani odpadki logatec",
     "odvoz smeti",
     "embalaža",

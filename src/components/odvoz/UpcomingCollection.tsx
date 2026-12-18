@@ -10,7 +10,7 @@ import {
   getNextCollection,
   getUpcomingCollections,
   CollectionDay,
-} from "@/lib/data/schedule-2026";
+} from "@/lib/data/schedule";
 
 interface UpcomingCollectionProps {
   emOkolis: number;
