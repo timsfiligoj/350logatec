@@ -11,9 +11,9 @@ URL: https://www.350logatec.si
 ## Odvoz odpadkov v Logatcu
 
 Aplikacija prikazuje koledar odvoza za:
-- **Mešani komunalni odpadki** - odvoz na 14 dni
-- **Embalaža** - odvoz na 14 dni
-- **Biološki odpadki** - tedensko poleti, na 14 dni pozimi
+- **Mešani komunalni odpadki** - odvoz na 3 tedne (okoliš 11 tedensko)
+- **Embalaža** - odvoz na 3 tedne (okoliš 11 tedensko)
+- **Biološki odpadki** - tedensko od aprila do novembra, na 14 dni od decembra do marca
 
 ### Kako deluje
 1. Uporabnik izbere svoj E/M okoliš (za embalažo in mešane odpadke)
@@ -55,7 +55,7 @@ Odvoz odpadkov v Logatcu je odvisen od vašega okoliša. Obiščite 350logatec.s
 Na 350logatec.si lahko izberete svoj E/M okoliš (za embalažo in mešane odpadke) ter Bio okoliš (za biološke odpadke) glede na vašo lokacijo v Logatcu.
 
 ### Kako pogosto odvažajo smeti v Logatcu?
-Mešani komunalni odpadki se odvažajo na 14 dni, embalaža na 14 dni, biološki odpadki pa tedensko v poletnih mesecih in na 14 dni v zimskih mesecih.
+Mešani komunalni odpadki in embalaža se odvažajo na 3 tedne, v okolišu 11 (bloki, ustanove in podjetja) pa vsak teden. Biološki odpadki se odvažajo tedensko od aprila do novembra, od decembra do marca pa na 14 dni.
 
 ### Ali lahko dobim obvestilo pred odvozom odpadkov?
 Da, na 350logatec.si se lahko registrirate in vklopite e-poštna obvestila, ki vas opozorijo dan pred odvozom odpadkov.

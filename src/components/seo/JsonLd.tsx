@@ -65,7 +65,7 @@ export function JsonLd() {
         "name": "Kako pogosto odvažajo smeti v Logatcu?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Mešani komunalni odpadki se odvažajo na 14 dni, embalaža na 14 dni, biološki odpadki pa tedensko v poletnih mesecih in na 14 dni v zimskih mesecih."
+          "text": "Mešani komunalni odpadki in embalaža se odvažajo na 3 tedne, v okolišu 11 (bloki, ustanove in podjetja) pa vsak teden. Biološki odpadki se odvažajo tedensko od aprila do novembra, od decembra do marca pa na 14 dni."
         }
       },
       {
