@@ -7,7 +7,7 @@ Spletna aplikacija za sledenje odvozov odpadkov v občini Logatec.
 ### Koledar odvozov
 - Izbira E/M okoliša (1-12) za embalažo in mešane odpadke
 - Izbira Bio okoliša (B1, B2) za biološke odpadke
-- Koledar odvozov za leto 2026
+- Koledar odvozov za leti 2026 in 2027
 - Prikaz naslednjega odvoza in prihajajočih odvozov
 - Popup s seznamom vseh okolišev in ulic
 - Iskanje po naslovu za avtomatsko nastavitev okoliša
@@ -117,7 +117,7 @@ npm start
 
 ## Podatki
 
-Koledar odvozov je ekstrahiran iz uradnega dokumenta `koledar2026.pdf` Komunalnega podjetja Logatec d.o.o.
+Koledar odvozov je ekstrahiran iz uradnih dokumentov `koledar2026.pdf` in `koledar-2027.pdf` Komunalnega podjetja Logatec d.o.o.
 
 - 12 E/M okolišev za embalažo in mešane odpadke
 - 2 Bio okoliša za biološke odpadke

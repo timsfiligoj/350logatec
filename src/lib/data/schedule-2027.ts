@@ -1,7 +1,7 @@
 // Koledar odvozov odpadkov 2027 - Komunalno podjetje Logatec d.o.o.
-// Vir: javni Google koledarji na kp-logatec.si/odpadki/koledar-odvoza-odpadkov/
-// (uradni PDF za 2027 decembra 2026 še ni bil objavljen). Isti vir se za 2026
-// v celoti ujema s koledar2026.pdf. Praznični premiki so že upoštevani.
+// Vir: javni Google koledarji na kp-logatec.si/odpadki/koledar-odvoza-odpadkov/.
+// Vseh 574 terminov preverjenih z uradnim koledar-2027.pdf (22. 12. 2026), brez razlik.
+// Praznični premiki so že upoštevani.
 
 export const schedule2027: Record<string, string[]> = {
   "E1": [

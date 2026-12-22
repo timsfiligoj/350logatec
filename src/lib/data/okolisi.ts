@@ -1,5 +1,7 @@
 // Definicije okolišev za občino Logatec
-// Vir: Komunalno podjetje Logatec d.o.o.
+// Vir: Komunalno podjetje Logatec d.o.o., seznam okolišev v koledar-2027.pdf.
+// Spremembe glede na 2026: Kalce 42 in 42C (3 -> 7), Gozdna pot 22C in 22D (1 -> 10),
+// Rovte 59 (8/9 -> 12).
 
 export interface Okolis {
   id: number;
@@ -61,7 +63,7 @@ export const okolisiEM: Okolis[] = [
       "Gorenjska cesta",
       "Grajska pot",
       "Grčarevec",
-      "Kalce",
+      "Kalce", // razen 42 in 42C
       "Lipca",
       "Planjave",
       "Pokopališka pot",
@@ -71,7 +73,7 @@ export const okolisiEM: Okolis[] = [
       "Tržaška cesta", // od Kmetijske zadruge Gorenji Logatec do Kalc
       "Zadružna pot" // razen 1 in 2
     ],
-    description: "Grčarevec, Kalce, okolica (razen Strmica 21A, Zadružna pot 1 in 2)"
+    description: "Grčarevec, Kalce, okolica (razen Kalce 42 in 42C, Strmica 21A, Zadružna pot 1 in 2)"
   },
   {
     id: 4,
@@ -143,6 +145,7 @@ export const okolisiEM: Okolis[] = [
     code: "E7 M7",
     streets: [
       "Hotedršica",
+      "Kalce 42", "Kalce 42C",
       "Novi Svet",
       "Ravnik pri Hotedršici",
       "Žibrše", // razen od 20 do 20F ter 20K in 27
@@ -192,7 +195,7 @@ export const okolisiEM: Okolis[] = [
     streets: [
       "Blekova vas 26", "Blekova vas 28", "Blekova vas 28A", "Blekova vas 30", "Blekova vas 32",
       "Cankarjeva cesta 5", "Cankarjeva cesta 5a",
-      "Gozdna pot 24", "Gozdna pot 24A", "Gozdna pot 26", "Gozdna pot 26A",
+      "Gozdna pot 22C", "Gozdna pot 22D", "Gozdna pot 24", "Gozdna pot 24A", "Gozdna pot 26", "Gozdna pot 26A",
       "Gubčeva ulica 10", "Gubčeva ulica 14", "Gubčeva ulica 16", "Gubčeva ulica 18", "Gubčeva ulica 20",
       "Klanec 7", "Klanec 18", "Klanec 20",
       "Mandrge",
@@ -255,7 +258,7 @@ export const okolisiEM: Okolis[] = [
       "Praprotno Brdo",
       "Rovte 5", "Rovte 5A", "Rovte 6", "Rovte 7", "Rovte 8", "Rovte 8A",
       "Rovte 9", "Rovte 10", "Rovte 10A", "Rovte 10B", "Rovte 11", "Rovte 12", "Rovte 13",
-      "Rovte 14A", "Rovte 14B", "Rovte 34A", "Rovte 35", "Rovte 36",
+      "Rovte 14A", "Rovte 14B", "Rovte 34A", "Rovte 35", "Rovte 36", "Rovte 59",
       "Rovte 114", "Rovte 115", "Rovte 116", "Rovte 116A", "Rovte 117", "Rovte 118", "Rovte 118A",
       "Rovte 126", "Rovte 134", "Rovte 135", "Rovte 140", "Rovte 142", "Rovte 144", "Rovte 145",
       "Rovte 146", "Rovte 151", "Rovte 153", "Rovte 154", "Rovte 155"
@@ -437,6 +440,13 @@ const consolidatedStreets: ConsolidatedStreet[] = [
     okolisBio: 1,
     description: 'Od rondoja proti centru Logatca'
   },
+  {
+    baseName: 'notranjska cesta',
+    displayName: 'Notranjska cesta (79)',
+    okolisEM: 4,
+    okolisBio: 1,
+    description: 'Samo hišna številka 79'
+  },
   // Tržaška cesta
   {
     baseName: 'tržaška cesta',
@@ -527,10 +537,10 @@ const consolidatedStreets: ConsolidatedStreet[] = [
   // Gozdna pot
   {
     baseName: 'gozdna pot',
-    displayName: 'Gozdna pot (24, 24A, 26, 26A)',
+    displayName: 'Gozdna pot (22C, 22D, 24, 24A, 26, 26A)',
     okolisEM: 10,
     okolisBio: 1,
-    description: 'Samo hišne številke 24, 24A, 26, 26A'
+    description: 'Hišni številki 22C in 22D sta v tem okolišu od 1. 1. 2027 (prej okoliš 1)'
   },
   {
     baseName: 'gozdna pot',
@@ -748,6 +758,28 @@ const consolidatedStreets: ConsolidatedStreet[] = [
     okolisBio: 2,
     description: 'Rovte - Gabrovce, Gale'
   },
+  // Rovte
+  {
+    baseName: 'rovte',
+    displayName: 'Rovte (5-14B, 34A, 35, 36, 59, 114-118A, 126, 134-155)',
+    okolisEM: 12,
+    okolisBio: 2,
+    description: 'Točen seznam hišnih številk je pod »Okoliši«. Rovte 59 od 1. 1. 2027'
+  },
+  {
+    baseName: 'rovte',
+    displayName: 'Rovte - Kurja vas, Zajele, Zavčan do Osoj (ostale hišne številke)',
+    okolisEM: 8,
+    okolisBio: 2,
+    description: 'Razen hišnih številk v okolišu 12'
+  },
+  {
+    baseName: 'rovte',
+    displayName: 'Rovte - Gabrovce, Gale, Lukančič, Celerije, Gradišče (ostale hišne številke)',
+    okolisEM: 9,
+    okolisBio: 2,
+    description: 'Razen hišnih številk v okolišu 12'
+  },
   // Rovtarske Žibrše
   {
     baseName: 'rovtarske žibrše',
@@ -807,6 +839,13 @@ const consolidatedStreets: ConsolidatedStreet[] = [
     okolisEM: 11,
     okolisBio: 1,
     description: 'Tedenski odvoz - za bloke in večstanovanjske stavbe'
+  },
+  {
+    baseName: 'kalce',
+    displayName: 'Kalce (42, 42C)',
+    okolisEM: 7,
+    okolisBio: 1,
+    description: 'Od 1. 1. 2027 (prej okoliš 3)'
   },
   {
     baseName: 'kalce',

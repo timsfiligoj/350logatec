@@ -57,8 +57,8 @@ Barve odpadkov:
 ## Data Source
 
 Vsi podatki o okoliših in datumih odvozov so iz uradnega dokumenta:
-- `/koledar2026.pdf` - Komunalno podjetje Logatec d.o.o.
-- 2027: javni Google koledarji (ICS) na kp-logatec.si/odpadki/koledar-odvoza-odpadkov/, PDF še ni bil objavljen
+- `koledar2026.pdf` in `koledar-2027.pdf` (v mapi nad repozitorijem) - Komunalno podjetje Logatec d.o.o.
+- 2027: termini iz javnih Google koledarjev (ICS) na kp-logatec.si/odpadki/koledar-odvoza-odpadkov/, preverjeni s PDF; okoliši iz PDF 2027
 
 ## UI Patterns
 
